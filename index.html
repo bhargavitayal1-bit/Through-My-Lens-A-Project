@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Through My Lens | My Local Community</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* GENERAL STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f5f1e9;
+    color: #242321;
+    font-family: 'DM Sans', sans-serif;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVIGATION BAR */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 7%;
+    background-color: #f5f1e9;
+    border-bottom: 1px solid #ded8cc;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #a36d4f;
+}
+
+/* HOMEPAGE */
+
+.hero {
+    min-height: 620px;
+    padding: 110px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #e9e1d5;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-small {
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #886d58;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 9vw, 110px);
+    line-height: 1.05;
+    font-weight: 500;
+    max-width: 850px;
+}
+
+.hero h1 span {
+    font-style: italic;
+    color: #a36d4f;
+}
+
+.hero-description {
+    max-width: 520px;
+    line-height: 1.9;
+    font-size: 15px;
+    margin-top: 28px;
+    color: #625c54;
+}
+
+.hero-button {
+    display: inline-block;
+    background: #292724;
+    color: white;
+    padding: 17px 30px;
+    margin-top: 35px;
+    width: fit-content;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.hero-button:hover {
+    background: #a36d4f;
+    transform: translateY(-3px);
+}
+
+/* INTRODUCTION */
+
+.introduction {
+    padding: 100px 10%;
+    text-align: center;
+}
+
+.section-label {
+    color: #a36d4f;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+
+.introduction h2 {
+    font-size: 45px;
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+.introduction p {
+    max-width: 760px;
+    margin: auto;
+    line-height: 2;
+    color: #625c54;
+    font-size: 15px;
+}
+
+/* GALLERY HEADING */
+
+.gallery-section {
+    padding: 75px 7%;
+    background: #eeeadf;
+}
+
+.gallery-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.gallery-heading h2 {
+    font-size: 55px;
+    font-weight: 500;
+}
+
+.gallery-heading p {
+    color: #777066;
+    margin-top: 15px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* FILTER BUTTONS */
+
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 50px;
+}
+
+.filter-button {
+    border: 1px solid #bdb4a6;
+    background: transparent;
+    padding: 12px 24px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.filter-button:hover,
+.filter-button.active {
+    background: #292724;
+    color: white;
+    border-color: #292724;
+}
+
+/* PHOTOGRAPH CARDS */
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 55px 45px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.photo-card {
+    background: #f8f5ee;
+    padding: 17px;
+    transition: 0.3s;
+}
+
+.photo-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.photo-frame {
+    width: 100%;
+    height: 475px;
+    background: #ded8cc;
+    overflow: hidden;
+    position: relative;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    transition: 0.5s;
+}
+
+.photo-card:hover .photo-frame img {
+    transform: scale(1.04);
+}
+
+.photo-placeholder {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: #766d61;
+    gap: 12px;
+    text-align: center;
+}
+
+.photo-placeholder span {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+}
+
+.photo-placeholder small {
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.photo-information {
+    padding: 25px 10px 15px;
+}
+
+.photo-number {
+    color: #a36d4f;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.photo-information h3 {
+    font-size: 29px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.photo-information p {
+    font-size: 13px;
+    color: #716a60;
+    line-height: 1.9;
+}
+
+/* ABOUT SECTION */
+
+.about {
+    padding: 110px 10%;
+    text-align: center;
+    background: #292724;
+    color: #f5f1e9;
+}
+
+.about .section-label {
+    color: #c69c7b;
+}
+
+.about h2 {
+    font-size: 48px;
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    font-size: 14px;
+    line-height: 2;
+    color: #d0c8bd;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 40px 7%;
+    text-align: center;
+    background: #1f1e1c;
+    color: #d7d0c5;
+}
+
+footer h3 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+footer p {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #aaa197;
+    line-height: 2;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 750px) {
+
+    nav {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 90px 7%;
+        min-height: 500px;
+    }
+
+    .introduction h2,
+    .gallery-heading h2,
+    .about h2 {
+        font-size: 36px;
+    }
+
+    .photo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .photo-frame {
+        height: 320px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="logo">THROUGH MY LENS.</div>
+
+    <ul class="nav-links">
+        <li><a href="#home">HOME</a></li>
+        <li><a href="#introduction">THE PROJECT</a></li>
+        <li><a href="#gallery">EXHIBITION</a></li>
+        <li><a href="#about">ABOUT</a></li>
+    </ul>
+</nav>
+
+<!-- HOMEPAGE -->
+
+<section class="hero" id="home">
+
+    <div class="hero-small">
+        A DIGITAL PHOTOGRAPHY EXHIBITION
+    </div>
+
+    <h1>
+        Through<br>
+        <span>My Lens.</span>
+    </h1>
+
+    <p class="hero-description">
+        A visual journey through my local community.
+        Discover the people, places, everyday interactions
+        and stories that make a community unique.
+    </p>
+
+    <a href="#gallery" class="hero-button">
+        EXPLORE THE EXHIBITION →
+    </a>
+
+</section>
+
+<!-- PROJECT INTRODUCTION -->
+
+<section class="introduction" id="introduction">
+
+    <div class="section-label">
+        THE IDEA BEHIND THE LENS
+    </div>
+
+    <h2>My Local Community</h2>
+
+    <p>
+        Photography is more than capturing a moment.
+        It is a way of preserving memories, communicating
+        emotions and sharing stories that words sometimes
+        cannot express.
+
+        Through this exhibition, I aim to explore the
+        beauty, character and everyday experiences of
+        my local community. Each photograph captures a
+        different perspective and represents a story
+        waiting to be discovered.
+    </p>
+
+</section>
+
+<!-- PHOTOGRAPH EXHIBITION -->
+
+<section class="gallery-section" id="gallery">
+
+    <div class="gallery-heading">
+
+        <div class="section-label">
+            THE PHOTOGRAPH COLLECTION
+        </div>
+
+        <h2>The Exhibition</h2>
+
+        <p>
+            Every photograph tells a different story.<br>
+            Explore my collection of original photographs
+            and discover the meaning behind each frame.
+        </p>
+
+    </div>
+
+    <!-- PHOTO FILTERS -->
+
+    <div class="filters">
+
+        <button class="filter-button active"
+        onclick="filterPhotos('all', this)">
+            ALL PHOTOGRAPHS
+        </button>
+
+        <button class="filter-button"
+        onclick="filterPhotos('colour', this)">
+            VIBRANT
+        </button>
+
+        <button class="filter-button"
+        onclick="filterPhotos('bw', this)">
+            BLACK & WHITE
+        </button>
+
+    </div>
+
+    <!-- PHOTO GRID -->
+
+    <div class="photo-grid">
+
+        <!-- PHOTO 01 -->
+        <article class="photo-card" data-style="colour">
+            <div class="photo-frame">
+                <img src="images/photo1.jpg"
+     alt="Description of my photograph">
+            </div>
+            <div class="photo-information">
+                <div class="photo-number">01 / THE COLLECTION</div>
+                <h3>Behing The Ring Toss</h3>
+                <p>The amusement of a nice afternoon calls for a fun game of Ring Toss with friends even if the prizes are small snacks. The enjoyment is brought from within the community.</p>
+            </div>
+        </article>
+
+        <!-- PHOTO 02 -->
+        <article class="photo-card" data-style="bw">
+            <div class="photo-frame">
+                <img src="images/photo2.jpg"
+     alt="Description of my photograph">
+            </div>
+            <div class="photo-information">
+                <div class="photo-number">02 / THE COLLECTION</div>
+                <h3>A Musical Note</h3>
+                <p>The beauty of music through a visual lens. It displays the focus of the young man playing the clarinet and performing on stage.</p>
+            </div>
+        </article>
+
+        <!-- PHOTO 03 -->
+        <article class="photo-card" data-style="colour">
+            <div class="photo-frame">
+              <img src="images/photo3.jpg"
+     alt="Description of my photograph">
+            </div>
+            <div class="photo-information">
+                <div class="photo-number">03 / THE COLLECTION</div>
+                <h3>Community's Honour</h3>
+                <p>A warm afternoon begins with a group of students lining up to sign an honour pledge, commiting to being honest to their school.</p>
+            </div>
+        </article>
+
+        <!-- PHOTO 04 -->
+        <article class="photo-card" data-style="bw">
+            <div class="photo-frame">
+               <img src="images/photo4.jpg"
+     alt="Description of my photograph">
+            </div>
+            <div class="photo-information">
+                <div class="photo-number">04 / THE COLLECTION</div>
+                <h3>Deep Fried</h3>
+                <p>The food served at an event tastes better if the wait is longer. The deep friend food is prepared carefully as everyone wanders around patiently waiting for some.</p>
+            </div>
+        </article>
+
+        <!-- PHOTO 05 -->
+        <article class="photo-card" data-style="colour">
+            <div class="photo-frame">
+            <img src="images/photo5.jpg"
+     alt="Description of my photograph">
+            </div>
+            <div class="photo-information">
+                <div class="photo-number">05 / THE COLLECTION</div>
+                <h3>The Field Drive</h3>
+                <p>The soarding sun calls for a weekend of playing American football. Many students hover around learning the game.</p>
+            </div>
+        </article>
+
+        <!-- PHOTO 06 -->
+        <article class="photo-card" data-style="bw">
+            <div class="photo-frame">
+             <img src="images/photo6.jpg"
+     alt="Description of my photograph">
+            </div>
+            <div class="photo-information">
+                <div class="photo-number">06 / THE COLLECTION</div>
+                <h3>Dotted Dog</h3>
+                <p>A warm evening in the city unravels dogs to come out of their shelters and roam the streets. The dotted dog sits up as it stands out because of its unique pattern.</p>
+            </div>
+        </article>
+
+        <!-- PHOTO 07 -->
+        <article class="photo-card" data-style="colour">
+            <div class="photo-frame">
+              <img src="images/photo7.jpg"
+     alt="Description of my photograph">
+            </div>
+            <div class="photo-information">
+                <div class="photo-number">07 / THE COLLECTION</div>
+                <h3>Food In The Wild</h3>
+                <p>A trip to the wild means a learning experience for life. Cooking noodles in the wild using only the essentials in the wild.</p>
+            </div>
+        </article>
+
+        <!-- PHOTO 08 -->
+        <article class="photo-card" data-style="bw">
+            <div class="photo-frame">
+            <img src="images/photo8.jpg"
+     alt="Description of my photograph">
+            </div>
+            <div class="photo-information">
+                <div class="photo-number">08 / THE COLLECTION</div>
+                <h3>Togetherness</h3>
+                <p>Friends sit around in the afternoon to play cards while engaging in different conversations. </p>
+            </div>
+        </article>
+
+        <!-- PHOTO 09 -->
+        <article class="photo-card" data-style="colour">
+            <div class="photo-frame">
+           <img src="images/photo9.jpg"
+     alt="Description of my photograph">
+            </div>
+            <div class="photo-information">
+                <div class="photo-number">09 / THE COLLECTION</div>
+                <h3>The Game</h3>
+                <p>The attempt of the game winning shot as the crowd cheers for the player. Opponents and team players watch in curiousity and excitement along with the crowd.  </p>
+            </div>
+        </article>
+
+        <!-- PHOTO 10 -->
+        <article class="photo-card" data-style="bw">
+            <div class="photo-frame">
+            <img src="images/photo10.jpg"
+     alt="Description of my photograph">
+            </div>
+            <div class="photo-information">
+                <div class="photo-number">10 / THE COLLECTION</div>
+                <h3>Karaoke Night</h3>
+                <p>Karaoke night in the community sounds ammusing late night as a teacher demonstrates a beautiful song. The hype amongst the students stays alive as everyone surrounds her.</p>
+            </div>
+        </article>
+
+        <!-- PHOTO 11 -->
+        <article class="photo-card" data-style="colour">
+            <div class="photo-frame">
+           <img src="images/photo11.jpg"
+     alt="Description of my photograph">
+            </div>
+            <div class="photo-information">
+                <div class="photo-number">11 / THE COLLECTION</div>
+                <h3>Playground Evening</h3>
+                <p>Multiple children play around in the green park as the vibrant image displays the excitement of each child while enjoying their time.</p>
+            </div>
+        </article>
+
+        <!-- PHOTO 12 -->
+        <article class="photo-card" data-style="bw">
+            <div class="photo-frame">
+      <img src="images/photo12.jpg"
+     alt="Description of my photograph">
+            </div>
+            <div class="photo-information">
+                <div class="photo-number">12 / THE COLLECTION</div>
+                <h3>Rainy</h3>
+                <p>The teacher holds up an umbrella as she disciples a boy for not covering himself enough. It is displays her concern and warmth towards students.</p>
+            </div>
+        </article>
+
+        <!-- PHOTO 13 -->
+        <article class="photo-card" data-style="colour">
+            <div class="photo-frame">
+          <img src="images/photo13.jpg"
+     alt="Description of my photograph">
+            </div>
+            <div class="photo-information">
+                <div class="photo-number">13 / THE COLLECTION</div>
+                <h3>Play Fight</h3>
+                <p>My cousins play fight with excitement while snatching the phone from the oldest brother's hand. The thrill of being together seems exciting.</p>
+            </div>
+        </article>
+
+        <!-- PHOTO 14 -->
+        <article class="photo-card" data-style="bw">
+            <div class="photo-frame">
+     <img src="images/photo14.jpg"
+     alt="Description of my photograph">
+            </div>
+            <div class="photo-information">
+                <div class="photo-number">14 / THE COLLECTION</div>
+                <h3>Late Talks</h3>
+                <p>Peers stay up to speak with each other as their discussions bring out laughter and show a nostalgic frame of late night conversations.</p>
+            </div>
+        </article>
+
+        <!-- PHOTO 15 -->
+        <article class="photo-card" data-style="colour">
+            <div class="photo-frame">
+      <img src="images/photo15.jpg"
+     alt="Description of my photograph">
+            </div>
+            <div class="photo-information">
+                <div class="photo-number">15 / THE COLLECTION</div>
+                <h3>Day Play</h3>
+                <p>Friends gather to play an exciting game of frisbee. The laughter continues and so do the horrible passes.</p>
+            </div>
+        </article>
+    </div>
+
+</section>
+
+<!-- ABOUT THE PROJECT -->
+
+<section class="about" id="about">
+
+    <div class="section-label">
+        BEHIND THE EXHIBITION
+    </div>
+
+    <h2>Every Frame Has a Story.</h2>
+
+    <p>
+        Through My Lens is a personal photography project
+        demonstrating 'My Local Community' exploring the theme of everyday through visual storytelling.
+
+        This exhibition aims to inspire young photographers
+        and interested learners to look at their surroundings
+        differently, appreciate everyday moments and
+        understand how photography can communicate stories
+        visually.
+
+        Every photograph in this collection is an original
+        piece of work, captured and edited as part of my
+        photography journey.
+    </p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>THROUGH MY LENS.</h3>
+
+    <p>
+        A PERSONAL PHOTOGRAPHY EXHIBITION<br>
+        MY LOCAL COMMUNITY<br>
+        © 2026
+    </p>
+
+</footer>
+
+<!-- FILTER FUNCTION -->
+
+<script>
+
+function filterPhotos(category, button) {
+
+    let photos = document.querySelectorAll('.photo-card');
+    let buttons = document.querySelectorAll('.filter-button');
+
+    buttons.forEach(function(item) {
+        item.classList.remove('active');
+    });
+
+    button.classList.add('active');
+
+    photos.forEach(function(photo) {
+
+        if (category === 'all' ||
+            photo.dataset.style === category) {
+
+            photo.style.display = 'block';
+
+        } else {
+
+            photo.style.display = 'none';
+
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
